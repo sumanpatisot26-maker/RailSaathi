@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 16px;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #0b0924;
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(236, 72, 153, 0.24), transparent 36%),
+      radial-gradient(circle at 86% 12%, rgba(6, 182, 212, 0.24), transparent 38%),
+      radial-gradient(circle at 75% 78%, rgba(245, 158, 11, 0.18), transparent 40%),
+      radial-gradient(circle at 18% 82%, rgba(16, 185, 129, 0.18), transparent 38%),
+      linear-gradient(140deg, #0b0924 0%, #17123b 35%, #0f2547 70%, #091d36 100%);
+    background-attachment: fixed;
+    color: #f8fafc;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-gradient-aurora {
+  background-image: linear-gradient(95deg, #fde047 0%, #fb7185 38%, #c084fc 68%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-sunset {
+  background-image: linear-gradient(95deg, #fde047 0%, #fb923c 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-emerald {
+  background-image: linear-gradient(95deg, #6ee7b7 0%, #22d3ee 55%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-colorful {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 21, 61, 0.82) 0%,
+    rgba(16, 30, 62, 0.78) 60%,
+    rgba(19, 41, 66, 0.78) 100%
+  );
+  backdrop-filter: blur(14px);
+}
+
+@keyframes voiceWavePulse {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-bar {
+  animation: voiceWavePulse 0.8s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.railsaathi-popup .leaflet-popup-content-wrapper,
+.railsaathi-popup .leaflet-popup-tip {
+  background: #17153b;
+  color: #f8fafc;
+  border: 1px solid #6366f1;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+.railsaathi-popup .leaflet-popup-close-button {
+  color: #cbd5e1;
+}
+
+.railsaathi-train-pin {
+  background: transparent;
+  border: none;
+}

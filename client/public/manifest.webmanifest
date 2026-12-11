@@ -1,0 +1,52 @@
+{
+  "name": "RailSaathi — Indian Train Companion",
+  "short_name": "RailSaathi",
+  "description": "Fast all-India train companion for PNR check, live tracking, AC/Sleeper Waiting Halls, Metro GPS/QR, AC/Non-AC Bus booking & local stations — Created by Suman Pati.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#09071a",
+  "theme_color": "#120f35",
+  "categories": ["travel", "navigation", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "PNR Status",
+      "short_name": "PNR",
+      "url": "/pnr",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "AC & Sleeper Waiting Hall",
+      "short_name": "Waiting Hall",
+      "url": "/waiting-hall",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Metro & Bus Booking",
+      "short_name": "Metro & Bus",
+      "url": "/metro",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Get App (Mac & Android)",
+      "short_name": "Download",
+      "url": "/download",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
