@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { env } from './config/env.js';
+import { connectDatabase } from './config/db.js';
 import healthRoutes from './routes/healthRoutes.js';
 import pnrRoutes from './routes/pnrRoutes.js';
 import trainRoutes from './routes/trainRoutes.js';
@@ -46,6 +47,15 @@ app.use(
   })
 );
 app.use(express.json({ limit: '100kb' }));
+
+let dbInitPromise = null;
+app.use('/api', async (_req, _res, next) => {
+  if (!dbInitPromise) {
+    dbInitPromise = connectDatabase().catch(() => {});
+  }
+  await dbInitPromise;
+  next();
+});
 
 // Edge/browser HTTP cache hints for lightweight read-only catalog endpoints on slow 2G/3G links
 const CACHEABLE_API_PREFIXES = [
@@ -131,7 +141,11 @@ app.use('/api', (_req, res) => {
   });
 });
 
-if (process.env.SERVE_CLIENT !== 'false' && fs.existsSync(clientDistDir)) {
+if (
+  !process.env.VERCEL &&
+  process.env.SERVE_CLIENT !== 'false' &&
+  fs.existsSync(clientDistDir)
+) {
   app.use(
     express.static(clientDistDir, {
       etag: true,
